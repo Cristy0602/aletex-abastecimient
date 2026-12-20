@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALETEX | Gestión de Abastecimiento</title>
+<style>
+:root{--navy:#17324d;--blue:#245b83;--teal:#168477;--bg:#f3f6f9;--ink:#243447;--muted:#65758b;--line:#dce4ec;--white:#fff;--amber:#fff3d5;--red:#fde8e7;--green:#e5f5ed;--shadow:0 8px 24px #18324d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#17324d,#245b83);color:#fff;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border:1px solid #ffffff70;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px}.brand h1{font-size:22px;margin:0}.brand p{margin:2px 0 0;color:#d7e6f2;font-size:13px}
+header label{color:#e8f0f7;font-size:13px}header select{margin-left:8px;min-width:190px}
+main{max-width:1180px;margin:26px auto;padding:0 20px 50px}.notice{background:#eaf3fb;border:1px solid #c9dceb;color:#244966;border-radius:10px;padding:12px 15px;margin-bottom:18px;font-size:13px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}.tab{border:1px solid var(--line);background:#fff;color:#42556b;border-radius:9px;padding:10px 13px;cursor:pointer;font-weight:600}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:8px 0 18px;flex-wrap:wrap}.panel-head h2{margin:0 0 3px;font-size:22px}.sub{color:var(--muted);font-size:13px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.card,.box{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.card span{display:block;color:var(--muted);font-size:12px}.card strong{display:block;font-size:26px;margin-top:5px;color:var(--navy)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box h3{font-size:16px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:600;color:#40536a}input,select,textarea{width:100%;border:1px solid #cbd6e1;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;min-height:40px}textarea{min-height:75px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b8d9ef;border-color:#5793bd}
+button{font:inherit}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e8eef4;color:#29445d}.btn.green{background:var(--teal)}.btn.danger{background:#a83c39}.btn.small{padding:7px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;background:#fff;min-width:650px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #e7edf2;font-size:13px;vertical-align:top}th{background:#f5f8fb;color:#43566d;font-size:12px;text-transform:uppercase;letter-spacing:.03em}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--muted);padding:25px}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#edf1f5;color:#526273}.status.ok{background:var(--green);color:#17633e}.status.wait{background:var(--amber);color:#825a0a}.status.bad{background:var(--red);color:#9a3530}
+.smalltext{font-size:12px;color:var(--muted)}.hidden{display:none!important}.footer{color:#718096;font-size:12px;text-align:center;margin-top:28px}.metric{font-size:12px;color:var(--muted)}.divider{border:0;border-top:1px solid var(--line);margin:17px 0}.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.inline input{max-width:180px}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:520px){.cards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding:0 12px 35px}header{padding:18px}}
+@media print{header,nav,.notice,.no-print,.footer{display:none!important}body{background:#fff}main{margin:0;padding:0}.panel{display:none!important}#ordenes{display:block!important}.box,.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">A</div><div><h1>ALETEX</h1><p>Sistema de Gestión de Abastecimiento · Proceso PC-04</p></div></div>
+ <div><label for="role">Rol activo</label><select id="role"><option>Encargado de Compras</option><option>Proveedor (simulación)</option><option>Encargado de Bodega</option></select></div>
+</header>
+<main>
+ <div class="notice"><strong>Entorno de demostración:</strong> utilice datos ficticios. La comunicación con el proveedor continúa realizándose por WhatsApp; aquí se registran sus confirmaciones y novedades. Los datos se guardan en este navegador mediante almacenamiento local.</div>
+ <nav class="no-print">
+  <button class="tab active" data-tab="inicio">Resumen</button>
+  <button class="tab" data-tab="requerimientos">Requerimientos</button>
+  <button class="tab" data-tab="ordenes">Órdenes de compra</button>
+  <button class="tab" data-tab="seguimiento">Seguimiento</button>
+  <button class="tab" data-tab="recepcion">Recepción e inspección</button>
+  <button class="tab" data-tab="inventario">Inventario</button>
+  <button class="tab" data-tab="bitacora">Historial</button>
+ </nav>
+
+ <section id="inicio" class="panel active">
+  <div class="panel-head"><div><h2>Panel de control</h2><p class="sub">Estado general del proceso de abastecimiento.</p></div><div class="inline no-print"><button class="btn secondary" onclick="exportData()">Exportar respaldo JSON</button><button class="btn danger" onclick="resetDemo()">Restablecer demo</button></div></div>
+  <div class="cards">
+   <div class="card"><span>Requerimientos registrados</span><strong id="mReq">0</strong></div>
+   <div class="card"><span>Órdenes pendientes</span><strong id="mPending">0</strong></div>
+   <div class="card"><span>Incidencias abiertas</span><strong id="mIssues">0</strong></div>
+   <div class="card"><span>Materiales en inventario</span><strong id="mStock">0</strong></div>
+  </div>
+  <div class="grid2">
+   <div class="box"><h3>¿Cómo funciona?</h3><ol class="smalltext"><li>Compras registra y valida el requerimiento.</li><li>Compras genera y aprueba la orden.</li><li>Se registra la confirmación del proveedor.</li><li>Bodega registra la recepción e inspecciona.</li><li>El material conforme se incorpora al inventario.</li><li>Las no conformidades se gestionan como incidencias y reposiciones.</li></ol></div>
+   <div class="box"><h3>Estados del proceso</h3><p><span class="status wait">Pendiente</span> Requiere una acción.</p><p><span class="status ok">Completado</span> Material conforme y habilitado.</p><p><span class="status bad">Incidencia</span> Existe una diferencia o no conformidad.</p><p class="smalltext">El proceso se cierra únicamente cuando la cantidad requerida ha sido recibida conforme.</p></div>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Actividad reciente</h3><div id="recent"></div></div>
+ </section>
+
+ <section id="requerimientos" class="panel">
+  <div class="panel-head"><div><h2>Requerimientos de materia prima</h2><p class="sub">Registro de solicitudes provenientes de Planificación de la Producción (PC-03).</p></div></div>
+  <div class="box">
+   <h3>Nuevo requerimiento</h3>
+   <form id="reqForm">
+    <div class="formgrid">
+     <div class="field"><label for="reqArea">Área solicitante *</label><input id="reqArea" required value="Planificación de la Producción"></div>
+     <div class="field"><label for="reqDate">Fecha de solicitud *</label><input id="reqDate" type="date" required></div>
+     <div class="field"><label for="reqMaterial">Materia prima *</label><select id="reqMaterial" required><option value="">Seleccione</option><option>Tela</option><option>Hilo</option><option>Elástico</option><option>Relleno</option><option>Otro insumo</option></select></div>
+     <div class="field"><label for="reqUnit">Unidad de medida *</label><select id="reqUnit"><option>metros</option><option>kilogramos</option><option>unidades</option><option>rollos</option><option>paquetes</option></select></div>
+     <div class="field"><label for="reqQty">Cantidad solicitada *</label><input id="reqQty" type="number" min="0.01" step="0.01" required placeholder="Ej. 50"></div>
+     <div class="field"><label for="reqNeed">Fecha requerida *</label><input id="reqNeed" type="date" required></div>
+     <div class="field full"><label for="reqSpec">Descripción y especificaciones *</label><textarea id="reqSpec" required placeholder="Tipo, color, dimensiones, composición u otras características..."></textarea></div>
+     <div class="field full"><label for="reqNotes">Observaciones</label><textarea id="reqNotes" placeholder="Información adicional (opcional)"></textarea></div>
+    </div>
+    <div class="actions"><button class="btn green" type="submit">Registrar requerimiento</button><button class="btn secondary" type="reset">Limpiar</button></div>
+   </form>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Solicitudes registradas</h3><div id="reqTable"></div></div>
+ </section>
+
+ <section id="ordenes" class="panel">
+  <div class="panel-head"><div><h2>Órdenes de compra</h2><p class="sub">Generación y aprobación de la orden por el encargado de Compras.</p></div></div>
+  <div class="box">
+   <h3>Generar orden de compra</h3>
+   <form id="orderForm">
+    <div class="formgrid">
+     <div class="field full"><label for="orderReq">Requerimiento validado *</label><select id="orderReq" required></select></div>
+     <div class="field"><label for="supplier">Proveedor único *</label><input id="supplier" required value="Proveedor habitual de ALETEX"></div>
+     <div class="field"><label for="unitPrice">Precio unitario (USD) *</label><input id="unitPrice" type="number" min="0" step="0.01" required placeholder="Ej. 4.50"></div>
+     <div class="field"><label for="deliveryDate">Fecha acordada de entrega *</label><input id="deliveryDate" type="date" required></div>
+     <div class="field"><label for="terms">Condiciones / observaciones</label><input id="terms" placeholder="Ej. Entrega en bodega"></div>
+    </div>
+    <p class="smalltext" id="orderPreview">Seleccione un requerimiento para ver la cantidad y calcular el total.</p>
+    <div class="actions"><button class="btn green" type="submit">Generar y aprobar orden</button></div>
+   </form>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Órdenes generadas</h3><div id="orderTable"></div></div>
+ </section>
+
+ <section id="seguimiento" class="panel">
+  <div class="panel-head"><div><h2>Confirmación y seguimiento</h2><p class="sub">Registro de la respuesta recibida del proveedor por WhatsApp.</p></div></div>
+  <div class="box">
+   <h3>Registrar respuesta del proveedor</h3>
+   <form id="followForm">
+    <div class="formgrid">
+     <div class="field full"><label for="followOrder">Orden de compra *</label><select id="followOrder" required></select></div>
+     <div class="field"><label for="followStatus">Respuesta *</label><select id="followStatus"><option value="confirmada">Confirma pedido</option><option value="retraso">Confirma con retraso</option><option value="cambio">Propone cambio en condiciones</option><option value="no_disponible">No puede atender el pedido</option></select></div>
+     <div class="field"><label for="followDate">Fecha estimada de entrega *</label><input id="followDate" type="date" required></div>
+     <div class="field full"><label for="followNotes">Detalle de la comunicación</label><textarea id="followNotes" placeholder="Resumen de lo comunicado por WhatsApp..."></textarea></div>
+    </div>
+    <div class="actions"><button class="btn green" type="submit">Guardar seguimiento</button></div>
+   </form>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Estado de las órdenes</h3><div id="followTable"></div></div>
+ </section>
+
+ <section id="recepcion" class="panel">
+  <div class="panel-head"><div><h2>Recepción e inspección</h2><p class="sub">Control de cantidades y calidad realizado por Bodega.</p></div></div>
+  <div class="box">
+   <h3>Registrar entrega e inspección</h3>
+   <form id="receiptForm">
+    <div class="formgrid">
+     <div class="field full"><label for="receiptOrder">Orden de compra *</label><select id="receiptOrder" required></select></div>
+     <div class="field"><label for="receiptDate">Fecha de recepción *</label><input id="receiptDate" type="date" required></div>
+     <div class="field"><label for="receiptQty">Cantidad recibida *</label><input id="receiptQty" type="number" min="0.01" step="0.01" required></div>
+     <div class="field"><label for="quality">Resultado de inspección *</label><select id="quality"><option value="conforme">Conforme</option><option value="no_conforme">No conforme</option></select></div>
+     <div class="field full"><label for="receiptNotes">Observaciones de recepción / inspección</label><textarea id="receiptNotes" placeholder="Describir diferencias, defectos o condiciones observadas..."></textarea></div>
+    </div>
+    <p class="smalltext">Solo las cantidades que superen la inspección se incorporan al inventario. Las cantidades no conformes generan una incidencia.</p>
+    <div class="actions"><button class="btn green" type="submit">Registrar recepción</button></div>
+   </form>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Recepciones registradas</h3><div id="receiptTable"></div></div>
+  <div class="box" style="margin-top:16px"><h3>Incidencias y reposiciones</h3><div id="issueTable"></div></div>
+ </section>
+
+ <section id="inventario" class="panel">
+  <div class="panel-head"><div><h2>Inventario digital</h2><p class="sub">Registro de ingresos conformes para apoyar el control físico de Bodega.</p></div></div>
+  <div class="box"><div id="stockTable"></div><p class="smalltext">El saldo se actualiza automáticamente con las cantidades recibidas y aprobadas. No se descuentan consumos de producción en esta versión, porque el alcance corresponde al abastecimiento PC-04.</p></div>
+ </section>
+
+ <section id="bitacora" class="panel">
+  <div class="panel-head"><div><h2>Historial y trazabilidad</h2><p class="sub">Registro de acciones, responsables y fechas.</p></div><button class="btn secondary no-print" onclick="exportCSV()">Exportar historial CSV</button></div>
+  <div class="box"><div id="logTable"></div></div>
+ </section>
+ <div class="footer">ALETEX · Prototipo académico de automatización · Utilice únicamente datos ficticios o anonimizados.</div>
+</main>
+<script>
+const KEY='aletex_abastecimiento_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {reqs:[],orders:[],receipts:[],issues:[],stock:{},logs:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(prefix){return prefix+'-'+Date.now().toString().slice(-7)+'-'+Math.floor(Math.random()*90+10)}
+function role(){return document.getElementById('role').value}
+function log(action,detail){db.logs.unshift({date:new Date().toLocaleString('es-EC'),user:role(),action,detail});}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function statusClass(s){if(/Completado|Conforme|Confirmada|Aprobada/.test(s))return 'ok';if(/Incidencia|No disponible|No conforme/.test(s))return 'bad';return 'wait'}
+function badge(s){return `<span class="status ${statusClass(s)}">${esc(s)}</span>`}
+function setDateDefaults(){['reqDate','reqNeed','deliveryDate','followDate','receiptDate'].forEach(x=>{let el=document.getElementById(x);if(el&&!el.value)el.value=today()})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));render()}));
+document.getElementById('role').addEventListener('change',()=>{log('Cambio de rol','Rol activo: '+role());save()});
+document.getElementById('reqForm').addEventListener('submit',e=>{e.preventDefault();let qty=Number(reqQty.value);if(qty<=0){alert('La cantidad debe ser mayor que cero.');return}if(reqNeed.value<reqDate.value){alert('La fecha requerida no puede ser anterior a la fecha de solicitud.');return}
+let r={id:id('REQ'),date:reqDate.value,area:reqArea.value.trim(),material:reqMaterial.value,unit:reqUnit.value,qty,spec:reqSpec.value.trim(),need:reqNeed.value,notes:reqNotes.value.trim(),status:'Pendiente de validación',good:0};db.reqs.unshift(r);log('Requerimiento registrado',r.id+' · '+r.material+' · '+qty+' '+r.unit);e.target.reset();setDateDefaults();save();alert('Requerimiento registrado. Compras debe validarlo antes de generar la orden.')});
+function validateReq(rid){let r=db.reqs.find(x=>x.id===rid);if(!r)return;if(role()!=='Encargado de Compras'){alert('Cambie al rol Encargado de Compras para validar.');return}r.status='Validado para compra';log('Requerimiento validado',r.id);save()}
+function createOrder(rid){let r=db.reqs.find(x=>x.id===rid);if(!r)return;document.getElementById('orderReq').value=rid;document.getElementById('unitPrice').focus();document.querySelector('[data-tab="ordenes"]').click()}
+document.getElementById('orderForm').addEventListener('submit',e=>{e.preventDefault();if(role()!=='Encargado de Compras'){alert('Solo Compras puede generar y aprobar la orden.');return}let r=db.reqs.find(x=>x.id===orderReq.value);if(!r||r.status!=='Validado para compra'){alert('Seleccione un requerimiento validado.');return}let price=Number(unitPrice.value);if(price<0){alert('El precio no puede ser negativo.');return}let o={id:id('OC'),reqId:r.id,supplier:supplier.value.trim(),price,qty:r.qty,total:price*r.qty,delivery:deliveryDate.value,terms:terms.value.trim(),status:'Pendiente de confirmación',confirmedDate:null,eta:deliveryDate.value,notes:''};db.orders.unshift(o);r.status='Orden generada';log('Orden de compra generada y aprobada',o.id+' · '+money(o.total));e.target.reset();supplier.value='Proveedor habitual de ALETEX';setDateDefaults();save();alert('Orden generada y aprobada. Puede imprimirla desde la tabla de órdenes.')});
+document.getElementById('orderReq').addEventListener('change',updatePreview);
+function updatePreview(){let r=db.reqs.find(x=>x.id===orderReq.value);document.getElementById('orderPreview').textContent=r?`Material: ${r.material} · Cantidad: ${r.qty} ${r.unit} · Especificaciones: ${r.spec}`:'Seleccione un requerimiento para ver la cantidad y calcular el total.'}
+document.getElementById('followForm').addEventListener('submit',e=>{e.preventDefault();let o=db.orders.find(x=>x.id===followOrder.value);if(!o){alert('Seleccione una orden válida.');return}let s=followStatus.value;o.eta=followDate.value;o.notes=followNotes.value.trim();o.confirmedDate=today();o.status=({confirmada:'Confirmada',retraso:'Confirmada con retraso',cambio:'Pendiente de ajuste',no_disponible:'No disponible'})[s];log('Respuesta del proveedor registrada',o.id+' · '+o.status+' · '+(o.notes||'Sin detalle'));e.target.reset();setDateDefaults();save();alert('Seguimiento guardado.')});
+document.getElementById('receiptForm').addEventListener('submit',e=>{e.preventDefault();let o=db.orders.find(x=>x.id===receiptOrder.value);if(!o){alert('Seleccione una orden válida.');return}if(!['Confirmada','Confirmada con retraso','Entrega parcial','Incidencia'].includes(o.status)){alert('La orden debe estar confirmada o tener una entrega/incidencia pendiente.');return}let r=db.reqs.find(x=>x.id===o.reqId),qty=Number(receiptQty.value);if(qty<=0){alert('La cantidad debe ser mayor que cero.');return}let remaining=Math.max(0,r.qty-r.good);if(qty>remaining){if(!confirm(`La cantidad pendiente es ${remaining} ${r.unit}. ¿Desea registrar ${qty} de todas formas?`))return}
+let good=quality.value==='conforme';let rec={id:id('REC'),orderId:o.id,date:receiptDate.value,qty,quality:quality.value,notes:receiptNotes.value.trim()};db.receipts.unshift(rec);
+if(good){r.good=Number(r.good||0)+qty;let key=r.material+'|'+r.unit;db.stock[key]=(db.stock[key]||0)+qty;o.status=r.good>=r.qty?'Completado':'Entrega parcial';log('Recepción conforme registrada',o.id+' · '+qty+' '+r.unit+' incorporados al inventario');if(r.good>=r.qty){r.status='Completado';log('Proceso finalizado',r.id+' · materia prima habilitada para PC-05')}else{r.status='Entrega parcial';}}
+else{let issue={id:id('INC'),orderId:o.id,reqId:r.id,date:receiptDate.value,qty,status:'Reposición pendiente',notes:receiptNotes.value.trim()||'Material no conforme'};db.issues.unshift(issue);o.status='Incidencia';r.status='Incidencia';log('No conformidad registrada',issue.id+' · '+qty+' '+r.unit+' · reposición pendiente')}
+e.target.reset();setDateDefaults();save();alert(good?'Recepción conforme registrada. El inventario se actualizó.':'No conformidad registrada. La cantidad no se incorporó al inventario. Gestione la reposición.')});
+function resolveIssue(iid){let i=db.issues.find(x=>x.id===iid);if(!i)return;let o=db.orders.find(x=>x.id===i.orderId);let r=db.reqs.find(x=>x.id===i.reqId);i.status='Reposición solicitada';o.status='Incidencia';log('Reposición solicitada al proveedor',i.id+' · '+i.qty+' '+r.unit);save();alert('Reposición registrada. Cuando llegue, registre una nueva recepción conforme desde Recepción e inspección.')}
+function printOrder(oid){let o=db.orders.find(x=>x.id===oid),r=db.reqs.find(x=>x.id===o.reqId);let w=window.open('','_blank');if(!w){alert('Permita las ventanas emergentes para imprimir.');return}w.document.write(`<html lang="es"><head><title>${o.id}</title><style>body{font:14px Arial;margin:40px;color:#233}h1{color:#17324d}table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border:1px solid #aaa;padding:10px;text-align:left}.muted{color:#667}</style></head><body><h1>ALETEX</h1><h2>ORDEN DE COMPRA ${o.id}</h2><p>Fecha de emisión: ${today()}<br>Proveedor: ${esc(o.supplier)}<br>Fecha acordada de entrega: ${esc(o.delivery)}</p><table><tr><th>Materia prima</th><th>Especificaciones</th><th>Cantidad</th><th>Precio unitario</th><th>Total</th></tr><tr><td>${esc(r.material)}</td><td>${esc(r.spec)}</td><td>${r.qty} ${esc(r.unit)}</td><td>${money(o.price)}</td><td>${money(o.total)}</td></tr></table><p>Condiciones: ${esc(o.terms||'No especificadas')}</p><p>Estado: ${esc(o.status)}</p><p class="muted">Documento generado por el sistema académico de gestión de abastecimiento ALETEX.</p><br><p>_________________________<br>Encargado de Compras</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function table(headers,rows){if(!rows.length)return '<div class="empty">No existen registros todavía.</div>';return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function render(){
+ document.getElementById('mReq').textContent=db.reqs.length;document.getElementById('mPending').textContent=db.orders.filter(o=>!['Completado'].includes(o.status)).length;document.getElementById('mIssues').textContent=db.issues.filter(i=>i.status!=='Resuelta').length;document.getElementById('mStock').textContent=Object.keys(db.stock).length;
+ document.getElementById('recent').innerHTML=db.logs.slice(0,5).map(l=>`<p class="smalltext"><strong>${esc(l.action)}</strong> · ${esc(l.detail)}<br>${esc(l.date)} — ${esc(l.user)}</p>`).join('')||'<p class="empty">Todavía no hay actividad.</p>';
+ document.getElementById('reqTable').innerHTML=table(['Código / fecha','Material','Cantidad','Estado','Acciones'],db.reqs.map(r=>`<tr><td><strong>${r.id}</strong><br>${r.date}</td><td>${esc(r.material)}<br><span class="smalltext">${esc(r.spec)}</span></td><td>${r.qty} ${esc(r.unit)}</td><td>${badge(r.status)}<br><span class="smalltext">Conforme: ${r.good||0} / ${r.qty}</span></td><td>${r.status==='Pendiente de validación'?`<button class="btn small" onclick="validateReq('${r.id}')">Validar</button>`:''}${r.status==='Validado para compra'?`<button class="btn small green" onclick="createOrder('${r.id}')">Crear orden</button>`:''}</td></tr>`));
+ document.getElementById('orderTable').innerHTML=table(['Orden','Requerimiento','Proveedor','Total','Entrega','Estado','Documento'],db.orders.map(o=>{let r=db.reqs.find(x=>x.id===o.reqId);return `<tr><td><strong>${o.id}</strong></td><td>${r?.id||''}<br>${esc(r?.material||'')}</td><td>${esc(o.supplier)}</td><td>${money(o.total)}</td><td>${o.delivery}</td><td>${badge(o.status)}</td><td><button class="btn small secondary" onclick="printOrder('${o.id}')">Imprimir</button></td></tr>`}));
+ let pending=db.orders.filter(o=>!['Completado'].includes(o.status));fillSelect('followOrder',pending,'Seleccione orden');fillSelect('receiptOrder',pending.filter(o=>['Confirmada','Confirmada con retraso','Entrega parcial','Incidencia'].includes(o.status)),'Seleccione orden');
+ document.getElementById('followTable').innerHTML=table(['Orden','Estado','Fecha estimada','Última comunicación'],db.orders.map(o=>`<tr><td>${o.id}</td><td>${badge(o.status)}</td><td>${o.eta||o.delivery}</td><td>${esc(o.notes||'Sin observaciones')}</td></tr>`));
+ document.getElementById('receiptTable').innerHTML=table(['Recepción','Orden','Fecha','Cantidad','Inspección','Observaciones'],db.receipts.map(x=>`<tr><td>${x.id}</td><td>${x.orderId}</td><td>${x.date}</td><td>${x.qty}</td><td>${badge(x.quality==='conforme'?'Conforme':'No conforme')}</td><td>${esc(x.notes)}</td></tr>`));
+ document.getElementById('issueTable').innerHTML=table(['Incidencia','Orden','Cantidad','Estado','Detalle','Acción'],db.issues.map(i=>{let r=db.reqs.find(x=>x.id===i.reqId);return `<tr><td>${i.id}</td><td>${i.orderId}</td><td>${i.qty} ${esc(r?.unit||'')}</td><td>${badge(i.status)}</td><td>${esc(i.notes)}</td><td>${i.status==='Reposición pendiente'?`<button class="btn small" onclick="resolveIssue('${i.id}')">Registrar reposición solicitada</button>`:'—'}</td></tr>`}));
+ document.getElementById('stockTable').innerHTML=table(['Materia prima','Unidad','Existencia registrada'],Object.entries(db.stock).map(([k,v])=>{let [m,u]=k.split('|');return `<tr><td>${esc(m)}</td><td>${esc(u)}</td><td><strong>${v}</strong></td></tr>`}));
+ document.getElementById('logTable').innerHTML=table(['Fecha y hora','Usuario / rol','Acción','Detalle'],db.logs.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.user)}</td><td>${esc(l.action)}</td><td>${esc(l.detail)}</td></tr>`));
+ let valid=db.reqs.filter(r=>r.status==='Validado para compra');fillSelect('orderReq',valid,'Seleccione requerimiento validado');updatePreview();
+}
+function fillSelect(id,items,placeholder){let el=document.getElementById(id),old=el.value;el.innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${x.id}">${x.id} · ${esc(x.material||x.id)} · ${x.qty||''} ${esc(x.unit||'')}</option>`).join('');if(items.some(x=>x.id===old))el.value=old}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aletex_respaldo_'+today()+'.json';a.click();URL.revokeObjectURL(a.href);log('Respaldo exportado','Archivo JSON');save()}
+function exportCSV(){let rows=[['Fecha','Usuario','Accion','Detalle'],...db.logs.map(x=>[x.date,x.user,x.action,x.detail])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='aletex_historial_'+today()+'.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetDemo(){if(!confirm('¿Desea borrar todos los registros guardados en este navegador? Esta acción no se puede deshacer.'))return;db=fresh();save();alert('La demostración está limpia.')}
+setDateDefaults();render();
+</script>
+</body>
+</html>
